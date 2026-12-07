@@ -363,15 +363,51 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3600); }
-  function save() { kv('readwrite', function (s) { return s.put(items, 'items'); }).catch(function () { lsSave(); }); return true; }
+  var urlRef = {}, blobOf = {};
+  function toBlob(u) { var p = u.split(','), m = /:(.*?);/.exec(p[0])[1], s = atob(p[1]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: m }); }
+  function blobToData(b) { return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.readAsDataURL(b); }); }
+  function eachImg(o, fn) { ['cover', 'wall'].forEach(function (k) { if (o[k]) fn(o, k); }); (o.gallery || []).forEach(function (g, j) { if (g) fn(o.gallery, j); }); (o.chars || []).forEach(function (c) { if (c.img) fn(c, 'img'); }); }
+  function fixField(o, k) {
+    var v = o[k]; if (typeof v !== 'string' || v.indexOf('data:') !== 0) return;
+    var id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), b = toBlob(v), u = URL.createObjectURL(b);
+    urlRef[u] = id; blobOf[u] = b; o[k] = u;
+    kv('readwrite', function (s) { return s.put(b, id); }, 'img').catch(function () { toast('Не удалось сохранить картинку: проверь место в браузере'); });
+  }
+  function save() {
+    var out;
+    try {
+      items.forEach(function (o) { eachImg(o, fixField); });
+      out = JSON.stringify(items, function (k, v) { return typeof v === 'string' && urlRef[v] ? 'idb:' + urlRef[v] : v; });
+    } catch (e) { toast('Не удалось сохранить'); return false; }
+    kv('readwrite', function (s) { return s.put(out, 'items'); }).catch(function () { toast('Не удалось сохранить: проверь место в браузере'); });
+    return true;
+  }
+  function exportAll() {
+    var jobs = [], arr = JSON.parse(JSON.stringify(items));
+    arr.forEach(function (c) { eachImg(c, function (obj, k) { var b = blobOf[obj[k]]; if (b) jobs.push(blobToData(b).then(function (d) { obj[k] = d; })); }); });
+    return Promise.all(jobs).then(function () { return JSON.stringify(arr); });
+  }
+  function gc() {
+    var used = {};
+    items.forEach(function (o) { eachImg(o, function (obj, k) { if (urlRef[obj[k]]) used[urlRef[obj[k]]] = 1; }); });
+    kv('readonly', function (s) { return s.getAllKeys(); }, 'img').then(function (ks) { ks.forEach(function (k) { if (!used[k]) kv('readwrite', function (s) { return s.delete(k); }, 'img'); }); }).catch(function () {});
+  }
+  function stamp() { try { localStorage.setItem('my-archive-bk', String(Date.now())); } catch (e) {} }
+  function remind() {
+    try {
+      var t = +localStorage.getItem('my-archive-bk') || 0;
+      if (!t) { stamp(); return; }
+      if (items.length && Date.now() - t > 14 * 864e5) setTimeout(function () { toast('Давно не сохранял архив: открой Archive и скачай файл'); }, 1500);
+    } catch (e) {}
+  }
   function lsSave() { try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch (e) { toast('Не удалось сохранить: в браузере закончилось место. Сохрани архив и убери лишние обложки.'); return false; } }
   /* хранилище: IndexedDB (места много), localStorage как запасной вариант и для переноса старых данных */
-  function kv(mode, fn) {
+  function kv(mode, fn, store) {
     return new Promise(function (ok, no) {
-      var o = indexedDB.open('my-archive', 1);
-      o.onupgradeneeded = function () { o.result.createObjectStore('kv'); };
+      var o = indexedDB.open('my-archive', 2);
+      o.onupgradeneeded = function () { var db = o.result; if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); if (!db.objectStoreNames.contains('img')) db.createObjectStore('img'); };
       o.onerror = no;
-      o.onsuccess = function () { var tx = o.result.transaction('kv', mode), rq = fn(tx.objectStore('kv')); tx.oncomplete = function () { ok(rq && rq.result); }; tx.onerror = no; tx.onabort = no; };
+      o.onsuccess = function () { var db = o.result, tx = db.transaction(store || 'kv', mode), rq = fn(tx.objectStore(store || 'kv')); tx.oncomplete = function () { db.close(); ok(rq && rq.result); }; tx.onerror = tx.onabort = function () { db.close(); no(); }; };
     });
   }
   function initData() {
@@ -385,7 +421,22 @@
       else { items = [{ id: 'seed1', name: 'Genshin Impact', type: 'Game', status: 'progress', progress: 99, rating: 10, fav: true, genres: 'ARPG, Open-World Action-Adventure', year: 2020, cover: '', notes: '', added: Date.now(), fx: 'stars' }]; save(); }
     });
   }
-  var ready = initData();
+  function initData2() {
+    var seed = { id: 'seed1', name: 'Genshin Impact', type: 'Game', status: 'progress', progress: 99, rating: 10, fav: true, genres: 'ARPG, Open-World Action-Adventure', year: 2020, cover: '', notes: '', added: Date.now(), fx: 'stars' };
+    return Promise.all([kv('readonly', function (s) { return s.get('items'); }), kv('readonly', function (s) { return s.getAll(); }, 'img'), kv('readonly', function (s) { return s.getAllKeys(); }, 'img')]).then(function (r) {
+      var map = {}; (r[2] || []).forEach(function (k, i) { var u = URL.createObjectURL(r[1][i]); map[k] = u; urlRef[u] = k; blobOf[u] = r[1][i]; });
+      return { v: r[0], map: map };
+    }).catch(function () { return { v: null, map: {} }; }).then(function (r) {
+      var v = r.v; if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } }
+      if (!v) { var raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {} if (raw) { try { v = JSON.parse(raw); } catch (e) {} } }
+      if (v) {
+        items = v;
+        items.forEach(function (o) { eachImg(o, function (obj, k) { if (typeof obj[k] === 'string' && obj[k].indexOf('idb:') === 0) obj[k] = r.map[obj[k].slice(4)] || ''; }); if (o.gallery) o.gallery = o.gallery.filter(Boolean); });
+      } else items = [seed];
+      save();
+    });
+  }
+  var ready = initData2();
   var host = document.createElement('div');
   host.innerHTML = '<section id="detail" aria-label="Страница произведения"></section><div class="toast" id="toast" role="status"></div><dialog id="dlg"></dialog>';
   while (host.firstChild) document.body.appendChild(host.firstChild);
@@ -497,7 +548,7 @@
     dlg.classList.add('lb');
     $('#cx').onclick = function () { dlg.close(); };
     $('#lw').onclick = function () { it.wall = on ? '' : g; save(); dlg.close(); route(); };
-    $('#lr').onclick = function () { it.gallery.splice(i, 1); if (it.wall === g) it.wall = ''; save(); dlg.close(); route(); };
+    $('#lr').onclick = function () { if (!this.dataset.sure) { this.dataset.sure = '1'; this.textContent = 'Точно удалить?'; return; } it.gallery.splice(i, 1); if (it.wall === g) it.wall = ''; save(); dlg.close(); route(); };
   }
 
   function chip(s) { return '<span class="chip s-' + s + '"><i></i>' + esc(SL[s] || s) + '</span>'; }
@@ -627,6 +678,7 @@
     var m = /^#title-([a-z0-9]+)$/i.exec(location.hash), dv = $('#detail');
     var it = m && items.filter(function (i) { return i.id === m[1]; })[0];
     if (!it) { dv.classList.remove('on'); document.body.style.overflow = ''; return; }
+    var st0 = dv.classList.contains('on') && dv.dataset.id === it.id ? dv.scrollTop : 0;
     dv.classList.add('on'); document.body.style.overflow = 'hidden';
     var bg = it.wall || it.cover; dv.style.setProperty('--cov', bg ? 'url("' + bg.replace(/"/g, '%22') + '")' : 'none'); dv.style.setProperty('--wb', '40px'); dv.style.setProperty('--wbr', '.34'); dv.style.setProperty('--sf', it.wall ? 'brightness(.72) saturate(1.1)' : 'blur(30px) brightness(.5)');
     dv.style.setProperty('--acc', 'var(--lav)');
@@ -652,10 +704,15 @@
     $('#gal').onclick = function (e) { var i = e.target.dataset && e.target.dataset.i; if (i != null) lightbox(it, +i); };
     function addQ() { var v = $('#qi').value.trim(); if (!v) return; (it.quotes = it.quotes || []).push(v); save(); $('#ql').innerHTML = qhtml(it); $('#qi').value = ''; }
     $('#qb').onclick = addQ; $('#qi').onkeydown = function (e) { if (e.key === 'Enter') addQ(); };
-    $('#ql').onclick = function (e) { var i = e.target.dataset && e.target.dataset.q; if (i == null) return; it.quotes.splice(+i, 1); save(); this.innerHTML = qhtml(it); };
+    $('#ql').onclick = function (e) {
+      var x = e.target, i = x.dataset && x.dataset.q; if (i == null) return;
+      if (!x.dataset.sure) { x.dataset.sure = '1'; x.textContent = 'Delete?'; x.style.cssText = 'opacity:1;color:#ff7b9c;font-size:13px'; setTimeout(function () { if (x.isConnected) { delete x.dataset.sure; x.textContent = '×'; x.style.cssText = ''; } }, 2500); return; }
+      it.quotes.splice(+i, 1); save(); this.innerHTML = qhtml(it);
+    };
     $('#wfx').onchange = function () { it.fx = this.value; save(); runFx(it.fx); };
     $('#wbg').onclick = function () { $('#wbf').click(); };
     $('#wbf').onchange = function () { var f = this.files[0]; if (!f) return; shrink(f, 1200, .72).then(function (d) { it.wall = d; save(); route(); }, function () { toast('Не удалось прочитать картинку'); }); };
+    dv.onclick = function (e) { if (e.target === dv && !dv.classList.contains('cz')) location.hash = '#archive'; };
     dv.style.setProperty('--dp', 0);
     dv.onscroll = function () { dv.style.setProperty('--dp', Math.min(1, dv.scrollTop / (innerHeight * .7)).toFixed(3)); };
     $('#wm').onclick = function () { dv.scrollTo({ top: innerHeight * .92, behavior: 'smooth' }); };
@@ -668,21 +725,27 @@
       else { this.dataset.sure = '1'; this.textContent = 'Точно удалить?'; }
     };
     dv._pal = null; var bg2 = it.wall || it.cover; if (bg2) pal(bg2, function (p) { if (location.hash === '#title-' + it.id) { dv._pal = p; colors(dv, it); } });
-    organize(dv, it); dv.scrollTop = 0;
+    organize(dv, it); dv.scrollTop = st0; dv.onscroll();
   }
 
   function backup() {
     var dlg = openDlg('<h3>Archive</h3><label class="fld">Скопируй этот текст и сохрани в надёжном месте (заметки, облако, письмо себе)<textarea id="ex" rows="5" readonly></textarea></label>'
-      + '<div class="act" style="justify-content:flex-start"><button class="btn" id="cp">Copy</button></div>'
-      + '<label class="fld" style="margin-top:18px">Восстановить: вставь сюда сохранённый текст<textarea id="im" rows="4"></textarea></label>'
+      + '<div class="act" style="justify-content:flex-start"><button class="btn" id="cp">Copy</button><button class="btn" id="dl">Download file</button></div>'
+      + '<label class="fld" style="margin-top:18px">Восстановить: вставь сюда сохранённый текст<textarea id="im" rows="4"></textarea><input type="file" id="imf" accept=".json,.txt"></label>'
       + '<div class="act"><button class="btn" id="cx">Close</button><button class="btn warn" id="ld">Load</button></div>');
-    var ex = $('#ex'); ex.value = JSON.stringify(items);
+    var ex = $('#ex'), exp = ''; exportAll().then(function (s) { exp = s; ex.value = s.length > 1500000 ? 'Архив большой (' + Math.round(s.length / 1048576) + ' МБ): скачай его кнопкой Download file.' : s; });
     $('#cx').onclick = function () { dlg.close(); };
-    $('#cp').onclick = function () {
-      var ok = function () { toast('Скопировано'); };
+    $('#cp').onclick = function () { if (!exp || exp.length > 1500000) { toast('Архив большой: скачай его файлом'); return; }
+      var ok = function () { stamp(); toast('Скопировано'); };
       try { navigator.clipboard.writeText(ex.value).then(ok, function () { ex.select(); document.execCommand('copy'); ok(); }); } catch (e) { ex.select(); try { document.execCommand('copy'); ok(); } catch (e2) {} }
     };
     var ld = $('#ld'); $('#im').oninput = function () { ld.textContent = 'Load'; delete ld.dataset.sure; };
+    $('#dl').onclick = function () { if (!exp) { toast('Подожди секунду, архив собирается'); return; }
+      var u = URL.createObjectURL(new Blob([exp], { type: 'application/json' })), a = document.createElement('a');
+      a.href = u; a.download = 'my-archive-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); stamp(); toast('Файл сохранён');
+    };
+    $('#imf').onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { $('#im').value = r.result; ld.textContent = 'Load'; delete ld.dataset.sure; toast('Файл прочитан: нажми Load'); }; r.readAsText(f); };
     ld.onclick = function () {
       var arr; try { arr = JSON.parse($('#im').value); } catch (e) {}
       if (!Array.isArray(arr) || !arr.every(function (x) { return x && x.name && x.id; })) { toast('Это не похоже на архив'); return; }
@@ -698,7 +761,7 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-add]'); if (a) { e.preventDefault(); openForm(null); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#detail').classList.contains('on') && !$('#dlg').open) location.hash = '#archive'; });
   window.addEventListener('hashchange', route);
-  ready.then(function () { render(); route(); });
+  ready.then(function () { render(); route(); remind(); gc(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); });
 })();
 </script>
 </body>
