@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
@@ -246,6 +247,71 @@
   .cpav { width: 120px; height: 160px; border-radius: 12px; background: color-mix(in srgb, #b9a8ff 18%, #15111f) center / cover; display: grid; place-items: center; cursor: pointer; font: italic 300 48px "Cormorant Garamond", serif; box-shadow: 0 0 0 1px rgba(185,168,255,.25); }
   .cpav.has span { display: none; } .cpav:hover { box-shadow: 0 0 0 1px #b9a8ff; }
   @media (max-width: 480px) { .cp { grid-template-columns: 1fr; } }
+  .ring { width: auto; height: auto; display: grid; gap: 12px; min-width: 150px; }
+  .ring b { position: static; display: flex; align-items: baseline; justify-content: flex-start; font: italic 300 72px/.9 "Cormorant Garamond", serif; }
+  .ring small { font-size: 22px; opacity: .6; margin-left: 4px; }
+  .ring .rl { display: block; height: 1px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .ring .rl i { display: block; height: 100%; background: var(--acc); box-shadow: 0 0 10px var(--acc); transition: width .6s ease; }
+  .hm { display: none; }
+  .cnt { display: flex; align-items: center; gap: 14px; }
+  .cnt b { font: italic 300 40px/1 "Cormorant Garamond", serif; min-width: 1.2ch; text-align: center; color: var(--ink); } .cnt span { color: var(--soft); font-size: 15px; }
+  .cnt .btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; }
+  #sr { display: grid; gap: 6px; margin-top: 8px; }
+  .sres { display: flex; gap: 12px; align-items: center; text-align: left; background: rgba(239,233,255,.05); border: 1px solid transparent; border-radius: 10px; padding: 6px 10px; color: #efe9ff; font: inherit; cursor: pointer; }
+  .sres:hover, .sres:focus-visible { border-color: #b9a8ff; outline: 0; }
+  .sres img { width: 36px; height: 52px; object-fit: cover; border-radius: 4px; flex: none; }
+  .sres span { font-size: 14px; } .sres small { display: block; color: rgba(239,233,255,.62); font-size: 12px; }
+  .mp { display: none; } .mjp { display: none; }
+  .shelf { display: flex; gap: 7px; align-items: flex-end; height: 210px; border-bottom: 4px solid var(--ink); padding: 0 4px; overflow-x: auto; }
+  .shelf i { flex: 1 0 34px; max-width: 74px; height: 180px; border: 2px solid var(--ink); display: grid; place-items: center; font: 800 15px 'Shippori Mincho', serif; writing-mode: vertical-rl; position: relative; cursor: pointer; color: var(--ink); }
+  .shelf .rd { background: var(--ink); color: var(--paper, #0d0c0e); }
+  .shelf .nw { height: 208px; background: var(--ma, var(--acc)); color: var(--paper, #0d0c0e); border-color: var(--ma, var(--acc)); }
+  #detail[data-lay=manga][data-mt=mono] .shelf .nw { background: repeating-linear-gradient(135deg, var(--ink) 0 3px, var(--paper) 3px 7px); color: var(--ink); border-color: var(--ink); }
+  .shelf .nw::after { content: ""; position: absolute; right: 8px; top: -2px; width: 10px; height: 26px; background: var(--paper, #0d0c0e); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  .shelf .td { border-style: dashed; color: var(--soft); }
+  .leg { display: flex; gap: 26px; margin-top: 14px; font: 600 11px 'Manrope', sans-serif; letter-spacing: .14em; color: var(--soft); } .leg b { color: var(--ink); }
+  .mtw { display: flex; gap: 8px; }
+  #detail[data-lay=manga] { --paper: #f1eee6; --ink: #14110f; --soft: #6b655c; --ma: #14110f; --af: grayscale(1) contrast(1.35); --edge: color-mix(in srgb, var(--ink) 30%, transparent); background: var(--paper); color: var(--ink); }
+  #detail[data-lay=manga][data-mt=ink] { --paper: #0d0c0e; --ink: #eeebe3; --soft: #8d8980; --ma: #eeebe3; --af: grayscale(1) contrast(1.5) brightness(.92); }
+  #detail[data-lay=manga][data-mt=red] { --ma: #d3202a; --af: grayscale(1) contrast(1.4); }
+  #detail[data-lay=manga][data-mt=pastel] { --paper: #f4e9ee; --ink: #2b2a3d; --soft: #79768c; --ma: #7a8be0; --af: saturate(.7) contrast(1.05) brightness(1.1); }
+  #detail[data-lay=manga]::before, #detail[data-lay=manga]::after, #detail[data-lay=manga] #fx { display: none; }
+  [data-lay=manga] .wh, [data-lay=manga] .d { --acc: var(--ma); }
+  #detail[data-lay=manga] > a.btn, #detail[data-lay=manga] .wtools .btn, #detail[data-lay=manga] .wtools select { background: var(--paper); border: 2px solid var(--ink); border-radius: 0; color: var(--ink); backdrop-filter: none; }
+  #detail[data-lay=manga] .wh { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 17vw, 260px); grid-template-rows: auto 1fr auto; gap: 0 clamp(14px, 2vw, 28px); padding: clamp(60px, 9vh, 84px) 0 40px; min-height: 100vh; min-height: 100svh; align-items: start; }
+  #detail[data-lay=manga] .mp { display: block; grid-column: 1; grid-row: 1 / 5; position: relative; overflow: hidden; border: 3px solid var(--ink); background: var(--ink); min-height: 68vh; align-self: stretch; }
+  #detail[data-lay=manga] .mp::before { content: ""; position: absolute; inset: 0; background: var(--cov, none) center / cover; filter: var(--af); }
+  #detail[data-lay=manga] .mp .label { position: absolute; z-index: 2; left: 0; bottom: 0; background: var(--paper); color: var(--ink); padding: 14px 26px 14px 18px; border: solid var(--ink); border-width: 3px 3px 0 0; }
+  #detail[data-lay=manga] .mp .label b { display: block; font: 800 clamp(18px, 2.2vw, 30px)/1.1 'Shippori Mincho', serif; } #detail[data-lay=manga] .mp .label span { font-size: 12px; letter-spacing: .14em; color: var(--soft); }
+  #detail[data-lay=manga] .mp .sfx { position: absolute; z-index: 2; right: 5%; top: 6%; writing-mode: vertical-rl; font: 800 clamp(40px, 7vw, 96px)/1 'Shippori Mincho', serif; color: transparent; -webkit-text-stroke: 2px var(--ma); transform: rotate(-7deg); }
+  #detail[data-lay=manga][data-mt=mono] .mp .sfx { -webkit-text-stroke-color: #f1eee6; }
+  #detail[data-lay=manga] .wh .tag, #detail[data-lay=manga] .hm2 { display: none; }
+  #detail[data-lay=manga] .wh h1 { grid-column: 2; grid-row: 1; margin: 0; font: 800 clamp(28px, 3.6vw, 52px)/1.05 'Shippori Mincho', serif; text-shadow: none; word-break: break-word; }
+  #detail[data-lay=manga] .hasjp h1 { display: none; }
+  #detail[data-lay=manga] .hasjp .mjp { display: block; grid-column: 2; grid-row: 1 / 3; justify-self: center; writing-mode: vertical-rl; font: 800 clamp(64px, 10.5vw, 160px)/1 'Shippori Mincho', serif; letter-spacing: .04em; }
+  #detail[data-lay=manga] .wh .more { grid-column: 2; grid-row: 3; align-self: end; color: var(--soft); }
+  [data-lay=manga] .sh { font: 800 clamp(26px, 3.4vw, 44px)/1 'Shippori Mincho', serif; text-shadow: none; color: var(--ink); }
+  [data-lay=manga] .sh::after { height: 0; background: none; border-top: 3px double var(--ink); align-self: center; }
+  [data-lay=manga] .chip { color: var(--ink); border: 2px solid var(--ink); border-radius: 0; background: none; }
+  [data-lay=manga] .chip i { background: var(--ink); } [data-lay=manga] .s-planned i { background: none; border-color: var(--ink); }
+  [data-lay=manga] .seg .chip[aria-pressed=true] { background: var(--ink); color: var(--paper); box-shadow: none; } [data-lay=manga] .seg .chip[aria-pressed=true] i { background: var(--paper); }
+  [data-lay=manga] .ring .rl { height: 3px; } [data-lay=manga] .ring .rl i { box-shadow: none; }
+  [data-lay=manga] .btn { border: 2px solid var(--ink); border-radius: 0; color: var(--ink); } [data-lay=manga] .btn:hover { background: var(--ink); color: var(--paper); }
+  [data-lay=manga] .notes { font-size: 17px; line-height: 1.8; border-bottom: 2px solid var(--ink); } [data-lay=manga] .qa input { border-bottom: 2px solid var(--ink); }
+  [data-lay=manga] .blk[data-b=quotes] { padding: clamp(34px, 6vw, 80px) clamp(18px, 4vw, 60px); background: radial-gradient(circle, var(--ink) 0 1px, transparent 1.5px) 0 0 / 7px 7px; }
+  [data-lay=manga] .blk[data-b=quotes]::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 35%, transparent 95%); } [data-lay=manga] .blk[data-b=quotes] > * { position: relative; }
+  [data-lay=manga] blockquote { border: 0; padding: 0 40px 0 0; } [data-lay=manga] blockquote p { font: 800 clamp(26px, 4vw, 54px)/1.25 'Shippori Mincho', serif; } [data-lay=manga] blockquote p::first-letter { color: var(--ma); }
+  [data-lay=manga] .chars { display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 50px); align-items: flex-start; }
+  [data-lay=manga] .ch { width: min(340px, 100%); border: 0; background: none; padding: 0; align-items: flex-start; gap: 16px; }
+  [data-lay=manga] .ch:nth-child(odd) { transform: rotate(-1.2deg); } [data-lay=manga] .ch:nth-child(even) { transform: rotate(1deg); margin-top: 46px; }
+  [data-lay=manga] .ch .av { width: 104px; height: 136px; border-radius: 0; border: 3px solid var(--ink); box-shadow: none; background: var(--ink); font-size: 40px; color: var(--paper); overflow: visible; }
+  [data-lay=manga] .ch .av::before { content: ""; position: absolute; left: 28%; top: -9px; width: 54px; height: 17px; background: color-mix(in srgb, var(--ma) 35%, var(--paper)); opacity: .85; transform: rotate(-4deg); z-index: 2; }
+  [data-lay=manga] .ch .av img { filter: var(--af); } [data-lay=manga] .ch .cn b { font: 800 22px 'Shippori Mincho', serif; color: var(--ink); }
+  [data-lay=manga] .d .gal { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(72px, 9vw, 118px); gap: 12px; margin: 0; }
+  [data-lay=manga] .d .gal img { width: 100%; height: 100%; aspect-ratio: auto; border: 3px solid var(--ink); border-radius: 0; box-shadow: none; grid-column: span 2; grid-row: span 2; filter: var(--af); }
+  [data-lay=manga] .d .gal img:nth-child(1) { grid-column: 1 / 5; grid-row: 1 / 4; } [data-lay=manga] .d .gal img:nth-child(2) { grid-column: 5 / 7; grid-row: 1 / 3; transform: rotate(1.4deg) translate(6px, -8px); box-shadow: 7px 7px 0 var(--ink); z-index: 2; }
+  [data-lay=manga] .d .gal img:nth-child(3) { grid-column: 5 / 7; grid-row: 3 / 5; } [data-lay=manga] .d .gal img:nth-child(4) { grid-column: 1 / 3; grid-row: 4 / 7; } [data-lay=manga] .d .gal img:nth-child(5) { grid-column: 3 / 7; grid-row: 5 / 8; }
+  [data-lay=manga] .d .gal .btn { grid-column: 1 / -1; justify-self: start; align-self: end; }
   #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
   .d .gal { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 20px; align-items: center; }
   .d .gal img { width: 84px; height: 84px; aspect-ratio: auto; object-fit: cover; border-radius: 8px; cursor: pointer; box-shadow: 0 0 0 1px var(--edge); transition: transform .25s, box-shadow .25s; }
@@ -443,7 +509,7 @@
   $('.tabs').insertAdjacentHTML('beforeend', '<span class="sp"></span><input id="q" class="srch" placeholder="Search" aria-label="Search"><button class="btn" id="addb">+ Add title</button><button class="btn" id="bak">Archive</button>');
 
   function opt(o, v) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + esc(o[k]) + '</option>'; }).join(''); }
-  function meta(it) { var a = [esc(it.type)]; if (it.status === 'progress' && it.progress) a.push(it.progress + '%'); if (it.rating !== '' && it.rating != null) a.push(stars(it.rating)); return a.join(' · '); }
+  function meta(it) { var a = [esc(it.type)]; if (it.status === 'progress' && it.progress) a.push(it.total > 0 ? (+it.cur || 0) + '/' + it.total : it.progress + '%'); if (it.rating !== '' && it.rating != null) a.push(stars(it.rating)); return a.join(' · '); }
   function card(it, nochip) {
     var p = it.cover ? '<div class="poster"><img src="' + esc(it.cover) + '" alt=""></div>' : '<div class="poster">' + esc((it.name || '?').charAt(0).toUpperCase()) + '</div>';
     if (!nochip || it.status !== 'progress') p = p.slice(0, -6) + chip(it.status) + '</div>';
@@ -477,18 +543,36 @@
     editing = it || null;
     var d = it || { type: 'Anime', status: 'planned', progress: 0, rating: '', year: '', genres: '', fav: false, name: '', cover: '', fx: 'stars' };
     var dlg = openDlg('<form id="f"><h3>' + (it ? 'Edit title' : 'New title') + '</h3>'
-      + '<label class="fld">Name<input name="name" required value="' + esc(d.name) + '"></label>'
+      + (it ? '' : '<div class="fld">Поиск аниме или манги (автозаполнение)<input id="sq" placeholder="Название…" autocomplete="off"><div id="sr"></div></div>') + '<label class="fld">Name<input name="name" required value="' + esc(d.name) + '"></label>'
       + '<div class="two"><label class="fld">Type<select name="type">' + opt(TL, d.type) + '</select></label><label class="fld">Status<select name="status">' + opt(SL, d.status) + '</select></label></div>'
       + '<label class="fld">Progress: <output id="po">' + (+d.progress || 0) + '</output>%<input name="progress" type="range" min="0" max="100" value="' + (+d.progress || 0) + '"></label>'
-      + '<div class="two"><label class="fld">Rating (0–10)<input name="rating" type="number" min="0" max="10" step="0.5" value="' + esc(d.rating) + '"></label><label class="fld">Year<input name="year" type="number" min="1900" max="2100" value="' + esc(d.year) + '"></label></div>'
-      + '<label class="fld">Genres<input name="genres" value="' + esc(d.genres) + '" placeholder="через запятую"></label>'
+      + '<div class="two"><label class="fld">Done so far<input name="cur" type="number" min="0" value="' + esc(d.cur || '') + '"></label><label class="fld">Total (episodes / chapters)<input name="total" type="number" min="0" value="' + esc(d.total || '') + '"></label></div>' + '<div class="two"><label class="fld">Rating (0–10)<input name="rating" type="number" min="0" max="10" step="0.5" value="' + esc(d.rating) + '"></label><label class="fld">Year<input name="year" type="number" min="1900" max="2100" value="' + esc(d.year) + '"></label></div>'
+      + '<div class="two"><label class="fld">Volumes read<input name="vread" type="number" min="0" value="' + esc(d.vread || '') + '"></label><label class="fld">Total volumes<input name="vols" type="number" min="0" value="' + esc(d.vols || '') + '"></label></div><label class="fld">Original title (日本語)<input name="jp" value="' + esc(d.jp || '') + '"></label><label class="fld">Genres<input name="genres" value="' + esc(d.genres) + '" placeholder="через запятую"></label>'
       + '<label class="fld">World effect<select name="fx">' + opt(FXL, d.fx || 'stars') + '</select></label>'
       + '<label class="fld">Cover: файл<input name="file" type="file" accept="image/*"></label>'
-      + '<label class="fld">или ссылка на картинку<input name="url" placeholder="https://…" value="' + (d.cover && d.cover.indexOf('data:') !== 0 ? esc(d.cover) : '') + '"></label>'
+      + '<label class="fld">или ссылка на картинку<input name="url" placeholder="https://…" value="' + (/^https?:/.test(d.cover) ? esc(d.cover) : '') + '"></label>'
       + '<label class="fld" style="display:flex;gap:10px;align-items:center"><input name="fav" type="checkbox"' + (d.fav ? ' checked' : '') + '> Favorite</label>'
       + '<div class="act"><button type="button" class="btn" id="cx">Cancel</button><button class="btn" id="sv">Save</button></div></form>');
     var f = $('#f', dlg), fd = f.elements;
     fd.progress.oninput = function () { $('#po').textContent = fd.progress.value; };
+    var sq = $('#sq'), sr = $('#sr'), res = [], tm;
+    if (sq) sq.oninput = function () {
+      clearTimeout(tm); var q = sq.value.trim(), ty = fd.type.value === 'Manga' ? 'MANGA' : fd.type.value === 'Anime' ? 'ANIME' : '';
+      if (!q) { sr.innerHTML = ''; return; }
+      if (!ty) { sr.innerHTML = '<small class="tag">Автопоиск работает для Anime и Manga: выбери тип ниже.</small>'; return; }
+      tm = setTimeout(function () {
+        aniSearch(q, ty).then(function (m) {
+          res = m || [];
+          sr.innerHTML = res.length ? res.map(function (r, i) { return '<button type="button" class="sres" data-k="' + i + '"><img src="' + esc(r.coverImage && r.coverImage.large) + '" alt=""><span>' + esc(r.title.english || r.title.romaji) + '<small>' + esc([r.startDate && r.startDate.year, r.format, r.episodes ? r.episodes + ' ep' : r.chapters ? r.chapters + ' ch' : ''].filter(Boolean).join(' · ')) + '</small></span></button>'; }).join('') : '<small class="tag">Ничего не найдено</small>';
+        }).catch(function () { sr.innerHTML = '<small class="tag">Поиск недоступен (нет сети?)</small>'; });
+      }, 350);
+    };
+    if (sr) sr.onclick = function (e) {
+      var b = e.target.closest('[data-k]'); if (!b) return; var r = res[+b.dataset.k];
+      fd.name.value = r.title.english || r.title.romaji; fd.year.value = (r.startDate && r.startDate.year) || ''; fd.genres.value = (r.genres || []).join(', ');
+      fd.total.value = r.episodes || r.chapters || ''; fd.cur.value = ''; fd.jp.value = r.title.native || ''; fd.vols.value = r.volumes || ''; fd.vread.value = ''; fd.url.value = (r.coverImage && r.coverImage.large) || ''; sr.innerHTML = ''; sq.value = '';
+      toast('Заполнено: проверь и нажми Save');
+    };
     $('#cx').onclick = function () { dlg.close(); };
     f.onsubmit = function (e) {
       e.preventDefault();
@@ -496,12 +580,13 @@
         var o = editing || { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), added: Date.now(), notes: '' };
         o.name = fd.name.value.trim(); o.type = fd.type.value; o.status = fd.status.value; o.progress = +fd.progress.value;
         o.rating = fd.rating.value === '' ? '' : +fd.rating.value; o.year = fd.year.value; o.genres = fd.genres.value.trim(); o.fav = fd.fav.checked; o.cover = cover; o.fx = fd.fx.value;
+        o.cur = fd.cur.value === '' ? '' : +fd.cur.value; o.total = fd.total.value === '' ? '' : +fd.total.value; o.jp = fd.jp.value.trim(); o.vread = fd.vread.value === '' ? '' : +fd.vread.value; o.vols = fd.vols.value === '' ? '' : +fd.vols.value; sync(o);
         if (!editing) items.push(o);
         if (save()) { dlg.close(); render(); route(); } else if (!editing) items.pop();
       };
       var file = fd.file.files[0];
       if (file) shrink(file).then(done, function () { toast('Не удалось прочитать картинку'); done(editing ? editing.cover : ''); });
-      else done(fd.url.value.trim() || (editing && editing.cover && editing.cover.indexOf('data:') === 0 ? editing.cover : ''));
+      else { var u = fd.url.value.trim(); if (/^https?:/.test(u) && !(editing && editing.cover === u)) grab(u).then(done); else done(u || (editing && editing.cover && !/^https?:/.test(editing.cover) ? editing.cover : '')); }
     };
   }
 
@@ -555,19 +640,21 @@
   function segs(cur) { return Object.keys(SL).map(function (k) { return '<button type="button" class="chip s-' + k + '" data-s="' + k + '" aria-pressed="' + (k === cur) + '"><i></i>' + esc(SL[k]) + '</button>'; }).join(''); }
   function stars(r) { return '<span class="stars" style="--p:' + Math.max(0, Math.min(100, r * 10)) + '%" title="' + esc(r) + ' / 10">★★★★★</span>'; }
   function gchips(g) { return String(g || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return '<span class="gc">' + esc(x) + '</span>'; }).join(''); }
-  function ring(p) { return '<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rc" id="rgc" style="stroke-dashoffset:' + (326.7 * (1 - p / 100)).toFixed(1) + '"/></svg><b><span id="rgt">' + p + '</span><small>%</small></b></div>'; }
-  function ringSet(p) { var c = $('#rgc'), t = $('#rgt'); if (c) c.style.strokeDashoffset = 326.7 * (1 - p / 100); if (t) t.textContent = p; }
-  var BL = { poster: 'Poster', status: 'Progress', thoughts: 'My thoughts', chars: 'Characters', quotes: 'Quotes', gallery: 'Gallery', actions: 'Actions' };
+  function ring(p) { return '<div class="ring"><b><span id="rgt">' + p + '</span><small>%</small></b><span class="rl"><i id="rgc" style="width:' + p + '%"></i></span></div>'; }
+  function ringSet(p) { var c = $('#rgc'), t = $('#rgt'); if (c) c.style.width = p + '%'; if (t) t.textContent = p; }
+  var BL = { poster: 'Poster', status: 'Progress', thoughts: 'My thoughts', chars: 'Characters', quotes: 'Quotes', gallery: 'Gallery', shelf: 'Volumes', actions: 'Actions' };
+  var HM = { 'My thoughts': 'thoughts', 'Favorite characters': 'chars', 'Quotes & moments': 'quotes', Volumes: 'shelf', Gallery: 'gallery' };
   var TPL = {
     cinema: { n: 'Cinema', g: 'Универсальный: любой жанр', ord: ['status', 'quotes', 'gallery', 'thoughts', 'chars', 'actions'], w: { status: 12, quotes: 12, gallery: 12, thoughts: 7, chars: 5, actions: 12 }, h: {} },
     board: { n: 'Evidence board', g: 'Детектив, криминал, триллер, расследования', ord: ['status', 'thoughts', 'gallery', 'chars', 'quotes', 'actions'], w: { status: 5, thoughts: 7, gallery: 7, chars: 5, quotes: 6, actions: 6 }, rot: 1, st: 1, sag: 1, str: 1, h: {} },
+    manga: { n: 'Manga edition', g: 'Манга: коллекционное издание, панели, растровые тона', ord: ['status', 'shelf', 'gallery', 'quotes', 'chars', 'thoughts', 'actions'], w: { status: 12, shelf: 12, gallery: 12, quotes: 12, chars: 12, thoughts: 12, actions: 12 }, h: {} },
     dossier: { n: 'Dossier', g: 'Sci-fi, киберпанк, технологии, будущее', ord: ['status', 'thoughts', 'chars', 'quotes', 'gallery', 'actions'], w: { status: 5, thoughts: 7, chars: 5, quotes: 7, gallery: 12, actions: 12 }, h: {} },
 
   };
-  function lay(it) { var l = it.lay || {}, k = TPL[l.t] ? l.t : 'cinema', t = TPL[k]; return { k: k, o: l.o || t.ord, w: Object.assign({}, t.w, l.w), h: Object.assign({}, t.h, l.h), sf: l.sf || 'paper' }; }
+  function lay(it) { var l = it.lay || {}, k = TPL[l.t] ? l.t : (it.type === 'Manga' ? 'manga' : 'cinema'), t = TPL[k]; var o = (l.o || t.ord).slice(); if (o.indexOf('shelf') < 0) o.push('shelf'); var h = Object.assign({}, t.h, l.h); if (k !== 'manga' && h.shelf === undefined) h.shelf = 1; return { k: k, o: o, w: Object.assign({ shelf: 12 }, t.w, l.w), h: h, sf: l.sf || 'paper', mt: l.mt || 'mono' }; }
   function paint(dv, it) {
     var d = $('.d', dv), L = lay(it), cz = dv.classList.contains('cz');
-    d.dataset.t = L.k; d.dataset.sf = L.sf;
+    d.dataset.t = L.k; d.dataset.sf = L.sf; dv.dataset.lay = L.k; dv.dataset.mt = L.mt;
     d.querySelectorAll('.bt').forEach(function (x) { x.remove(); });
     L.o.forEach(function (id, i) {
       var b = d.querySelector('[data-b="' + id + '"]'); if (!b) return;
@@ -579,6 +666,7 @@
     dv.querySelectorAll('.czbar [data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.t === L.k ? 'true' : 'false'); });
     strings(dv, it);
     var sfw = $('.sfw', dv); if (sfw) { sfw.style.display = L.k === 'board' ? '' : 'none'; sfw.querySelectorAll('[data-sf]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.sf === L.sf ? 'true' : 'false'); }); }
+    var mtw = $('.mtw', dv); if (mtw) { mtw.style.display = L.k === 'manga' ? '' : 'none'; mtw.querySelectorAll('[data-mt]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mt === L.mt ? 'true' : 'false'); }); }
     var gh = $('.gh', dv); if (gh) gh.textContent = TPL[L.k].g || '';
   }
   function hex(c) { var x = document.createElement('canvas').getContext('2d'); x.fillStyle = '#000000'; x.fillStyle = c; return x.fillStyle; }
@@ -631,16 +719,16 @@
     function mk(id) { var b = document.createElement('div'); b.className = 'blk'; b.dataset.b = id; return b; }
     d.children[0].remove();
     [].slice.call(col.children).forEach(function (n) {
-      if (n.classList.contains('act')) cur = 'actions'; else if (n.tagName === 'H2') cur = ids[k++];
+      if (n.classList.contains('act')) cur = 'actions'; else if (n.tagName === 'H2') cur = HM[n.textContent] || ids[k++];
       (bl[cur] = bl[cur] || mk(cur)).appendChild(n);
     });
     d.textContent = '';
     Object.keys(bl).forEach(function (id) { d.appendChild(bl[id]); });
     var old = $('.czbar', dv); if (old) old.remove();
-    dv.insertAdjacentHTML('beforeend', '<div class="czbar">' + Object.keys(TPL).map(function (t) { return '<button class="btn" data-t="' + t + '">' + TPL[t].n + '</button>'; }).join('') + '<span class="gh"></span><label class="clr">Primary<input type="color" id="ca"></label><label class="clr">Secondary<input type="color" id="cb2"></label><button class="btn" data-c="1">Auto colors</button><span class="sfw"><button class="btn" data-sf="paper">Paper</button><button class="btn" data-sf="dark">Dark cards</button></span><button class="btn" data-r="1">Reset</button><button class="btn" data-x="1">Done</button></div>');
+    dv.insertAdjacentHTML('beforeend', '<div class="czbar">' + Object.keys(TPL).map(function (t) { return '<button class="btn" data-t="' + t + '">' + TPL[t].n + '</button>'; }).join('') + '<span class="gh"></span><label class="clr">Primary<input type="color" id="ca"></label><label class="clr">Secondary<input type="color" id="cb2"></label><button class="btn" data-c="1">Auto colors</button><span class="mtw"><button class="btn" data-mt="mono">Mono</button><button class="btn" data-mt="ink">Ink</button><button class="btn" data-mt="red">Red</button><button class="btn" data-mt="pastel">Pastel</button></span><span class="sfw"><button class="btn" data-sf="paper">Paper</button><button class="btn" data-sf="dark">Dark cards</button></span><button class="btn" data-r="1">Reset</button><button class="btn" data-x="1">Done</button></div>');
     $('.czbar', dv).onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      var l0 = it.lay || {}; if (b.dataset.t) it.lay = { t: b.dataset.t, c: l0.c, sf: l0.sf }; else if (b.dataset.r) it.lay = { t: lay(it).k }; else if (b.dataset.sf) { it.lay = it.lay || { t: lay(it).k }; it.lay.sf = b.dataset.sf; } else if (b.dataset.c) { if (it.lay) delete it.lay.c; } else if (b.dataset.x) dv.classList.remove('cz');
+      var l0 = it.lay || {}; if (b.dataset.t) it.lay = { t: b.dataset.t, c: l0.c, sf: l0.sf, mt: l0.mt }; else if (b.dataset.r) it.lay = { t: lay(it).k }; else if (b.dataset.mt) { it.lay = it.lay || { t: lay(it).k }; it.lay.mt = b.dataset.mt; } else if (b.dataset.sf) { it.lay = it.lay || { t: lay(it).k }; it.lay.sf = b.dataset.sf; } else if (b.dataset.c) { if (it.lay) delete it.lay.c; } else if (b.dataset.x) dv.classList.remove('cz');
       colors(dv, it);
       save(); paint(dv, it);
     };
@@ -662,6 +750,22 @@
     $('#wly').onclick = function () { dv.classList.toggle('cz'); paint(dv, it); if (dv.classList.contains('cz')) dv.scrollTo({ top: innerHeight * .9, behavior: 'smooth' }); };
     paint(dv, it);
   }
+  function shelfHtml(it) {
+    var n = Math.min(+it.vols || 0, 30); if (!n) return '';
+    var r = Math.min(+it.vread || 0, n), rd = it.status === 'progress' && r < n, s = '';
+    for (var i = 1; i <= n; i++) s += '<i data-v="' + i + '" class="' + (i <= r ? 'rd' : (i === r + 1 && rd ? 'nw' : 'td')) + '">' + (i < 10 ? '0' : '') + i + '</i>';
+    return '<h2 class="sh">Volumes</h2><div class="shelf">' + s + '</div><div class="leg"><span><b>' + r + '</b> READ</span>' + (rd ? '<span><b>1</b> READING' + (it.cur ? ' · CH. ' + it.cur : '') + '</span>' : '') + '<span><b>' + (n - r - (rd ? 1 : 0)) + '</b> AHEAD</span></div>';
+  }
+  function CU(t) { return t === 'Manga' ? 'Chapter' : t === 'Anime' ? 'Episode' : 'Progress'; }
+  function sync(o) {
+    var t = +o.total || 0, c = +o.cur || 0;
+    if (t > 0) { c = Math.max(0, Math.min(t, c)); o.cur = c; o.progress = Math.round(c / t * 100); if (c >= t) o.status = 'done'; else if (c > 0 && o.status === 'planned') o.status = 'progress'; }
+  }
+  function grab(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return shrink(b); }).catch(function () { return u; }); }
+  function aniSearch(q, type) {
+    var query = 'query($s:String,$t:MediaType){Page(perPage:8){media(search:$s,type:$t,sort:SEARCH_MATCH){id title{romaji english native} coverImage{large} startDate{year} genres episodes chapters volumes format}}}';
+    return fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ query: query, variables: { s: q, t: type } }) }).then(function (r) { return r.json(); }).then(function (j) { return j.data.Page.media; });
+  }
   function chtml(it) { return (it.chars || []).map(function (c, i) { return '<button type="button" class="ch" data-c="' + i + '"><span class="av">' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : esc((c.n || '?').charAt(0).toUpperCase())) + '</span><span class="cn"><b>' + esc(c.n) + '</b><span>' + esc(c.d) + '</span></span></button>'; }).join(''); }
   function charDlg(it, i) {
     var c = it.chars[i], dlg = openDlg('<h3>' + esc(c.n) + '</h3><div class="cp"><label class="cpav" title="Change picture"><span>' + esc((c.n || '?').charAt(0).toUpperCase()) + '</span><input type="file" id="cf" accept="image/*" hidden></label><div><label class="fld">Name<input id="cnm" value="' + esc(c.n) + '"></label><label class="fld">Short line<input id="cdd" value="' + esc(c.d) + '"></label></div></div><label class="fld">About<textarea id="cbio" rows="6" placeholder="Кто он, чем цепляет, любимые моменты…">' + esc(c.bio) + '</textarea></label><div class="act"><button class="btn warn" id="crm">Remove</button><button class="btn" id="cx">Close</button><button class="btn" id="csv">Save</button></div>'), av = $('.cpav', dlg);
@@ -682,17 +786,18 @@
     dv.classList.add('on'); document.body.style.overflow = 'hidden';
     var bg = it.wall || it.cover; dv.style.setProperty('--cov', bg ? 'url("' + bg.replace(/"/g, '%22') + '")' : 'none'); dv.style.setProperty('--wb', '40px'); dv.style.setProperty('--wbr', '.34'); dv.style.setProperty('--sf', it.wall ? 'brightness(.72) saturate(1.1)' : 'blur(30px) brightness(.5)');
     dv.style.setProperty('--acc', 'var(--lav)');
-    dv.innerHTML = '<canvas id="fx" aria-hidden="true"></canvas><a class="btn" href="#archive">← Back</a><div class="wtools"><select id="wfx" aria-label="World effect">' + opt(FXL, it.fx || 'stars') + '</select><button class="btn" id="wly">Layout</button><button class="btn" id="wbg">Background</button><input type="file" id="wbf" accept="image/*" hidden></div><header class="wh"><p class="tag">' + esc([TL[it.type], it.year].filter(Boolean).join(' · ')) + '</p><h1>' + esc(it.name) + '</h1><div class="hm2"><span id="dchip">' + chip(it.status) + '</span>' + (it.rating !== '' && it.rating != null ? stars(it.rating) : '') + gchips(it.genres) + '</div><button class="more" id="wm">листай вниз</button></header><div class="d" id="wbody">' + (it.cover ? '<img src="' + esc(it.cover) + '" alt="">' : '<div class="ph">' + esc(it.name.charAt(0).toUpperCase()) + '</div>')
+    dv.innerHTML = '<canvas id="fx" aria-hidden="true"></canvas><a class="btn" href="#archive">← Back</a><div class="wtools"><select id="wfx" aria-label="World effect">' + opt(FXL, it.fx || 'stars') + '</select><button class="btn" id="wly">Layout</button><button class="btn" id="wbg">Background</button><input type="file" id="wbf" accept="image/*" hidden></div><header class="wh' + (it.jp ? ' hasjp' : '') + '"><div class="mp"><span class="sfx" aria-hidden="true">ゴゴゴ</span><div class="label"><b>' + esc(it.name) + '</b><span>' + esc([it.type, it.year].filter(Boolean).join(' · ') + (it.rating !== '' && it.rating != null ? ' · ★ ' + it.rating : '')) + '</span></div></div><p class="tag">' + esc([TL[it.type], it.year].filter(Boolean).join(' · ')) + '</p><h1>' + esc(it.name) + '</h1><span class="mjp">' + esc(it.jp || '') + '</span><div class="hm2"><span id="dchip">' + chip(it.status) + '</span>' + (it.rating !== '' && it.rating != null ? stars(it.rating) : '') + gchips(it.genres) + '</div><button class="more" id="wm">листай вниз</button></header><div class="d" id="wbody">' + (it.cover ? '<img src="' + esc(it.cover) + '" alt="">' : '<div class="ph">' + esc(it.name.charAt(0).toUpperCase()) + '</div>')
       + '<div>'
       + '<div class="hd">' + ring(+it.progress || 0) + '<div class="hm"><span class="tag" style="margin:0">Progress</span></div></div>'
       + '<div class="ctl"><div class="fld">Status<div class="seg" id="ds">' + segs(it.status) + '</div></div>'
-      + '<label class="fld">Progress: <output id="dp">' + (+it.progress || 0) + '</output>%<input id="dr" type="range" min="0" max="100" value="' + (+it.progress || 0) + '"></label></div>'
+      + (it.total > 0 ? '<div class="fld" id="cnt">' + CU(it.type) + '<div class="cnt"><button type="button" class="btn" data-n="-1">−</button><b id="cv">' + (+it.cur || 0) + '</b><span>/ ' + it.total + '</span><button type="button" class="btn" data-n="1">+</button></div></div>' : '') + '<label class="fld"' + (it.total > 0 ? ' hidden' : '') + '>Progress: <output id="dp">' + (+it.progress || 0) + '</output>%<input id="dr" type="range" min="0" max="100" value="' + (+it.progress || 0) + '"></label></div>'
       + '<h2 class="sh">My thoughts</h2><label class="fld"><textarea aria-label="Notes" class="notes" id="dn" rows="7" placeholder="Мысли, цитаты, любимые моменты…">' + esc(it.notes) + '</textarea></label>'
-      + '<h2 class="sh">Favorite characters</h2><div class="chars" id="cl">' + chtml(it) + '</div><div class="qa"><input id="cn" placeholder="Имя"><input id="cd" placeholder="Чем нравится…"><button class="btn" id="cb">Add</button></div><h2 class="sh">Quotes &amp; moments</h2><div id="ql">' + qhtml(it) + '</div><div class="qa"><input id="qi" placeholder="Любимая цитата или момент…"><button class="btn" id="qb">Add</button></div><h2 class="sh">Gallery</h2><div class="gal" id="gal">' + (it.gallery || []).map(function (g, i) { return '<img src="' + esc(g) + '" data-i="' + i + '" alt="">'; }).join('') + '<button class="btn" id="ga">+ Images</button><input type="file" id="gf" accept="image/*" multiple hidden></div>'
+      + '<h2 class="sh">Favorite characters</h2><div class="chars" id="cl">' + chtml(it) + '</div><div class="qa"><input id="cn" placeholder="Имя"><input id="cd" placeholder="Чем нравится…"><button class="btn" id="cb">Add</button></div><h2 class="sh">Quotes &amp; moments</h2><div id="ql">' + qhtml(it) + '</div><div class="qa"><input id="qi" placeholder="Любимая цитата или момент…"><button class="btn" id="qb">Add</button></div>' + shelfHtml(it) + '<h2 class="sh">Gallery</h2><div class="gal" id="gal">' + (it.gallery || []).map(function (g, i) { return '<img src="' + esc(g) + '" data-i="' + i + '" alt="">'; }).join('') + '<button class="btn" id="ga">+ Images</button><input type="file" id="gf" accept="image/*" multiple hidden></div>'
       + '<div class="act" style="justify-content:flex-start"><button class="btn" id="df">' + (it.fav ? '★ Favorite' : '☆ Favorite') + '</button><button class="btn" id="de">Edit</button><button class="btn warn" id="dx">Delete</button></div></div></div>';
     $('#ds').onclick = function (e) { var b = e.target.closest('[data-s]'); if (!b) return; it.status = b.dataset.s; save(); render(); this.innerHTML = segs(it.status); $('#dchip').innerHTML = chip(it.status); };
     $('#dr').oninput = function () { $('#dp').textContent = this.value; it.progress = +this.value; ringSet(+this.value); };
     $('#dr').onchange = function () { save(); render(); };
+    if ($('#cnt')) $('#cnt').onclick = function (e) { var b = e.target.closest('[data-n]'); if (!b) return; it.cur = (+it.cur || 0) + (+b.dataset.n); sync(it); save(); $('#cv').textContent = it.cur; ringSet(it.progress); $('#ds').innerHTML = segs(it.status); $('#dchip').innerHTML = chip(it.status); render(); };
     var t; $('#dn').oninput = function () { it.notes = this.value; clearTimeout(t); t = setTimeout(save, 500); };
     $('#df').onclick = function () { it.fav = !it.fav; this.textContent = it.fav ? '★ Favorite' : '☆ Favorite'; save(); render(); };
     $('#de').onclick = function () { openForm(it); };
@@ -719,6 +824,7 @@
     function addC() { var n = $('#cn').value.trim(); if (!n) return; (it.chars = it.chars || []).push({ n: n, d: $('#cd').value.trim() }); save(); $('#cl').innerHTML = chtml(it); $('#cn').value = ''; $('#cd').value = ''; }
     $('#cb').onclick = addC; $('#cd').onkeydown = function (e) { if (e.key === 'Enter') addC(); };
     $('#cl').onclick = function (e) { var b = e.target.closest('[data-c]'); if (b) charDlg(it, +b.dataset.c); };
+    var shf = $('.shelf', dv); if (shf) shf.onclick = function (e) { var v = +(e.target.dataset && e.target.dataset.v); if (!v) return; it.vread = (+it.vread === v) ? v - 1 : v; save(); route(); };
     runFx(it.fx || 'stars');
     $('#dx').onclick = function () {
       if (this.dataset.sure) { items = items.filter(function (i) { return i !== it; }); save(); render(); location.hash = '#archive'; }
